@@ -1,3 +1,5 @@
-from prepchess.routers.repertoire import repertoire_router
+from prepchess.routers.moves import moves_router
+from prepchess.routers.repertoires import repertoires_router
+from prepchess.routers.training import training_router
 
-routers = [repertoire_router]
+routers = [moves_router, repertoires_router, training_router]

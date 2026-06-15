@@ -1,11 +1,7 @@
-from typing import TYPE_CHECKING
-
+from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select
 
 from prepchess.models.db import Repertoire
-
-if TYPE_CHECKING:
-    from sqlalchemy.ext.asyncio import AsyncSession
 
 
 class RepertoireRepo:

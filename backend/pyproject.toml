@@ -9,8 +9,10 @@ license = { text = "MIT" }
 keywords = ["chess", "tournament"]
 dependencies = [
     "asyncpg>=0.31.0",
+    "chess>=1.0.0",
     "fastapi[standard]>=0.128.7",
     "fastapi-oidc>=0.0.11",
+    "fsrs>=6.0.0",
     "pydantic>=2.12.5",
     "pydantic_settings>=2.13.1",
     "SQLAlchemy>=2.0.46",
@@ -30,6 +32,7 @@ Repository = "https://github.com/Moritz72/prepchess"
 
 [project.optional-dependencies]
 dev = [
+    "aiosqlite>=0.22.1",
     "mypy>=1.19.1",
     "pytest>=9.0.3",
     "pytest-cov>=7.0.0",
@@ -66,27 +69,37 @@ line-ending = "lf"
 combine-as-imports = true
 known-first-party = ["prepchess"]
 
+[tool.ruff.lint.pylint]
+max-args = 10
+
 [tool.ruff.lint]
 fixable = ["ALL"]
 unfixable = []
 select = ["ALL"]
 ignore = [
-    "B008",  # Depends in argument defaults
-    "D100",    # module docstring
-    "D104",    # package docstring
-    "D203",    # blank line before class
-    "D212",    # multi line summary first line
-    "TC001",  # move application import into type-checking block
-    "COM812",  # trailing comma
+    "B008",     # Depends in argument defaults
+    "D100",     # module docstring
+    "D104",     # package docstring
+    "D203",     # blank line before class
+    "D212",     # multi line summary first line
+    "TC001",    # move into type-checking block
+    "TC002",    # move into type-checking block
+    "TC003",    # move into type-checking block
+    "ANN401",   # dynamically typed expression
+    "COM812",   # trailing comma
+    "FAST003",  # unused path parameter
 ]
 
 [tool.ruff.lint.per-file-ignores]
 "tests/*.py" = [
-    "S101", # use of assert
+    "S101",     # use of assert
+    "ARG001",   # unused function argument
+    "PLR2004",  # magic value in comparison
 ]
 
 [tool.pytest.ini_options]
 addopts = "--cov=src --cov-report=term-missing"
+filterwarnings = ["ignore::DeprecationWarning:chess"]
 
 [tool.coverage.report]
 show_missing = true
