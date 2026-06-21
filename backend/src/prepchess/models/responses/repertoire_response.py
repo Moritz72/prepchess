@@ -28,6 +28,6 @@ class RepertoireResponse(CamelCaseModel):
     )
 
     @classmethod
-    def from_repertoire(cls, repertoire: Repertoire) -> Self:
+    def from_instance(cls, repertoire: Repertoire) -> Self:
         """Return an instance for the given repertoire."""
         return cls(id=repertoire.id, name=repertoire.name, color=repertoire.color)

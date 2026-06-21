@@ -1,6 +1,6 @@
 from typing import Literal
 
-from pydantic import AnyHttpUrl, Field, PostgresDsn
+from pydantic import AnyHttpUrl, AnyUrl, Field
 from pydantic_settings import BaseSettings
 
 
@@ -14,36 +14,36 @@ class Settings(BaseSettings):
         examples=["DEBUG"],
     )
 
-    database_uri: PostgresDsn = Field(
-        ...,
+    database_uri: AnyUrl = Field(
+        AnyUrl("sqlite+aiosqlite:///:memory:"),
         title="Database URI",
         description="The URI for the database.",
         examples=["postgresql+asyncpg://user:password@my-host:5432/my-db"],
     )
 
-    frontend_url: AnyHttpUrl = Field(
-        ...,
+    frontend_url: AnyHttpUrl | None = Field(
+        None,
         title="Frontend URL",
         description="The URL of the frontend application.",
         examples=["https://my.frontend.com"],
     )
 
-    oidc_audience: str = Field(
-        ...,
+    oidc_audience: str | None = Field(
+        None,
         title="OIDC Audience",
         description="The audience claim required in JWT tokens.",
         examples=["backend"],
     )
 
-    oidc_issuer: AnyHttpUrl = Field(
-        ...,
+    oidc_issuer: AnyHttpUrl | None = Field(
+        None,
         title="OIDC Issuer",
         description="The issuer of the OIDC application.",
         examples=["https://my.keycloak.com/realms/my-realm"],
     )
 
-    oidc_url: AnyHttpUrl = Field(
-        ...,
+    oidc_url: AnyHttpUrl | None = Field(
+        None,
         title="OIDC URL",
         description="The URL of the OIDC application.",
         examples=["https://my.keycloak.com/realms/my-realm"],

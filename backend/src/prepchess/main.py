@@ -33,13 +33,14 @@ app = FastAPI(
     swagger_ui_parameters={"persistAuthorization": True},
 )
 
-app.add_middleware(
-    CORSMiddleware,
-    allow_origins=[str(config.frontend_url).strip("/")],
-    allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
-)
+if config.frontend_url is not None:
+    app.add_middleware(
+        CORSMiddleware,
+        allow_origins=[str(config.frontend_url).strip("/")],
+        allow_credentials=True,
+        allow_methods=["*"],
+        allow_headers=["*"],
+    )
 
 for router in routers:
     app.include_router(router)

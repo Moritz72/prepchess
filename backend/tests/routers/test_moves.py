@@ -3,7 +3,7 @@ from httpx import AsyncClient
 
 from prepchess.models.db import Repertoire
 
-pytestmark = pytest.mark.usefixtures("initialized_db", "mock_auth")
+pytestmark = pytest.mark.usefixtures("initialized_db")
 
 
 @pytest.mark.asyncio

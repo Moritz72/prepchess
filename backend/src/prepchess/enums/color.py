@@ -1,8 +1,12 @@
-from enum import StrEnum
+from enum import IntEnum
 
 
-class Color(StrEnum):
+class Color(IntEnum):
     """Enum for piece color."""
 
-    WHITE = "white"
-    BLACK = "black"
+    WHITE = True
+    BLACK = False
+
+    def __invert__(self) -> Color:
+        """Return the opposite color."""
+        return Color(not self.value)

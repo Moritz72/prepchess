@@ -11,7 +11,7 @@ if TYPE_CHECKING:
     from httpx import AsyncClient
 
 
-pytestmark = pytest.mark.usefixtures("initialized_db", "mock_auth")
+pytestmark = pytest.mark.usefixtures("initialized_db")
 
 
 @pytest.mark.asyncio
@@ -28,7 +28,7 @@ async def test_get_repertoires(client: AsyncClient, repertoire: Repertoire) -> N
 @pytest.mark.asyncio
 async def test_create_repertoire(client: AsyncClient) -> None:
     """Test repertoire creation."""
-    repertoire_creation = {"name": "My Repertoire", "color": "white"}
+    repertoire_creation = {"name": "My Repertoire", "color": True}
 
     response = await client.post("/repertoires", json=repertoire_creation)
     repertoire_id = uuid.UUID(response.json()["id"])
@@ -39,6 +39,17 @@ async def test_create_repertoire(client: AsyncClient) -> None:
     assert repertoire is not None
     assert repertoire.name == repertoire_creation["name"]
     assert repertoire.color == repertoire_creation["color"]
+
+
+@pytest.mark.asyncio
+async def test_get_repertoire_tree(
+    client: AsyncClient, repertoire: Repertoire, initialized_repertoire: None
+) -> None:
+    """Test repertoire tree retrieval."""
+    response = await client.get(f"/repertoires/{repertoire.id}/tree")
+
+    assert response.status_code == 200
+    assert response.json() == "1. e4 e5 (1... c5)"
 
 
 @pytest.mark.asyncio

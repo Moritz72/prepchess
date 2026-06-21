@@ -8,8 +8,10 @@ from prepchess.models.db import Move, Repertoire
 class Scheduler(Protocol):
     """Scheduler for training."""
 
-    async def get_move(self, repertoire: Repertoire, *, session: AsyncSession) -> Move:
-        """Return the next move to train."""
+    async def get_line(
+        self, repertoire: Repertoire, *, branch: str, session: AsyncSession
+    ) -> list[Move]:
+        """Return the next line to train."""
 
     async def update_move(
         self,
@@ -20,3 +22,6 @@ class Scheduler(Protocol):
         session: AsyncSession,
     ) -> None:
         """Update the given move based on the given outcome."""
+
+    async def reset(self, repertoire: Repertoire, *, session: AsyncSession) -> None:
+        """Reset the schedule."""

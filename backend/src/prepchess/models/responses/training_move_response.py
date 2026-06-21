@@ -11,8 +11,8 @@ class TrainingMoveResponse(CamelCaseModel):
         description="Whether the chosen move was correct.",
         examples=[True, False],
     )
-    moves: list[str] = Field(
-        title="Moves",
+    ucis: list[str] = Field(
+        title="UCIs",
         description="The correct moves in UCI format.",
         examples=[["e2e4", "d2d4"]],
     )

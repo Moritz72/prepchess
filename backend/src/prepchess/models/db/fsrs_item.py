@@ -3,9 +3,9 @@ from datetime import datetime
 from typing import Self
 
 import fsrs
-from sqlmodel import BigInteger, Field, SmallInteger, SQLModel
+from sqlmodel import BigInteger, Field, ForeignKeyConstraint, SmallInteger, SQLModel
 
-from prepchess.models.db.move import Move
+from prepchess.models.base_move import BaseMove
 
 
 class FsrsItem(SQLModel, table=True):
@@ -21,12 +21,20 @@ class FsrsItem(SQLModel, table=True):
         sa_type=SmallInteger, primary_key=True, foreign_key="move.encoding"
     )
     from_position: int = Field(
-        sa_type=BigInteger, primary_key=True, foreign_key="position.hash"
+        sa_type=BigInteger, primary_key=True, foreign_key="move.from_position"
     )
     repertoire_id: uuid.UUID = Field(..., primary_key=True, foreign_key="repertoire.id")
 
+    __table_args__ = (
+        ForeignKeyConstraint(
+            ["encoding", "from_position"],
+            ["move.encoding", "move.from_position"],
+            ondelete="CASCADE",
+        ),
+    )
+
     @classmethod
-    def from_move(cls, move: Move) -> Self:
+    def from_move(cls, *, move: BaseMove) -> Self:
         """Return an instance for the given move."""
         return cls(
             encoding=move.encoding,
